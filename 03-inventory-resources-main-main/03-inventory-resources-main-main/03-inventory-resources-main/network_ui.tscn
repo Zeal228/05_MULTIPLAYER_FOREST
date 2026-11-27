@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cildjn2sjefbj"]
+
+[ext_resource type="Script" uid="uid://bigxt0863u6gn" path="res://network_ui.gd" id="1_3c1xf"]
+[ext_resource type="FontFile" uid="uid://lsgihh8w4j00" path="res://assets/ComicoroRu_0.ttf" id="2_axm74"]
+[ext_resource type="PackedScene" uid="uid://dnjgoicq1i5hd" path="res://scenes/player.tscn" id="2_wsm06"]
+
+[sub_resource type="Theme" id="Theme_tkl82"]
+default_font = ExtResource("2_axm74")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fb76t"]
+
+[sub_resource type="Theme" id="Theme_8e5au"]
+default_font = ExtResource("2_axm74")
+
+[node name="NetworkUI" type="CanvasLayer" unique_id=1208923767]
+script = ExtResource("1_3c1xf")
+player_scene = ExtResource("2_wsm06")
+
+[node name="Menu" type="MarginContainer" parent="." unique_id=1019066509]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -1.0
+offset_right = 3.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Menu" unique_id=433956006]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_tkl82")
+
+[node name="NameInput" type="LineEdit" parent="Menu/HBoxContainer" unique_id=247750653]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+placeholder_text = "Name"
+alignment = 1
+
+[node name="HostBtn" type="Button" parent="Menu/HBoxContainer" unique_id=2050575676]
+layout_mode = 2
+text = "Join"
+
+[node name="JoinBtn" type="Button" parent="Menu/HBoxContainer" unique_id=785574340]
+layout_mode = 2
+text = "Host"
+
+[node name="IPInput" type="LineEdit" parent="Menu/HBoxContainer" unique_id=135317802]
+material = SubResource("CanvasItemMaterial_fb76t")
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme = SubResource("Theme_8e5au")
+placeholder_text = "127.0.0.1"
+alignment = 1
